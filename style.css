@@ -1,0 +1,814 @@
+
+:root {
+    --main-red: #dd1818;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* font-family: 'Poppins', sans-serif; */
+    font-family: 'Permanent Marker', cursive;
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    background: #000000;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem; /*1rem = 16px*/
+    position: sticky;
+    top: 0 ;
+    z-index: 999;
+}
+
+.navbar__container{
+    display: flex;
+    justify-content: space-between;
+    height: 80px;
+    z-index: 1;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding:0 50px;
+}
+
+#navbar__logo {
+    background-color: #fff;
+    background: -webkit-linear-gradient(to right, #5f0b0b, #c31432);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #510a0a, #c31432); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+
+.navbar__menu{
+    display: flex;
+    align-items: center;
+    list-style: none;
+    text-align: center;
+}
+
+.navbar__items {
+    height: 80px;
+}
+
+.navbar__links {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0 1rem;
+    width: 125px;
+    height: 100%;
+    position: relative;
+}
+
+.navbar__links:hover{
+    color: #dd1818;
+    transition: all 0.3s ease;
+}
+
+.navbar__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1rem;
+    width: 100%;
+}
+
+.button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    padding: 10px 20px;
+    height: 100%;
+    width: 100%;
+    border: none; /*1px border white*/
+    outline: none;
+    background: #dd1818;
+    background: -webkit-linear-gradient(to right, #93291e, #ed213a);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #93291e, #ed213a); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color: #fff;
+    transition: all 0.3s ease;
+    border-radius: 30px;
+}
+
+.button:hover{
+    color: #ffffff;
+    transition: all 0.3s ease;
+    transition: all 0.5s ease;
+    transform: scale(1.05);
+    background: #dd1818;
+}
+
+
+@media screen and (max-width: 960px) {
+    .navbar__container{
+        display: flex;
+        justify-content: space-between;
+        height: 80px;
+        z-index: 1;
+        width: 100%;
+        padding: 0;
+    }
+    
+
+    .navbar__menu{
+        display: grid;
+        grid-template-columns: auto;
+        margin: 0;
+        width: 100%;
+        position: absolute;
+        top: -1000px;
+        opacity: 0;
+        transition: all 0.5s ease;
+        z-index: -1;
+        background: #131313;
+    }
+    /**need js to activate**/
+    .navbar__menu.active{
+        background: #131313;
+        top: 100%;
+        opacity: 1;
+        transition: all 0.5 ease;
+        z-index: 99;
+        height: 50vh;
+        font-size: 1.6rem;
+        }
+
+    #navbar__logo{
+        padding-left: 25px;
+    }
+
+    .navbar__toggle .bar{
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        transition: all 0.3 ease-in-out;
+        background: #fff;
+        display: block;
+        cursor: pointer;
+    }
+
+    #mobile-menu{
+        position: absolute;
+        top: 20%;
+        transform: translate(5%, 20%);
+        right: 5%;
+    }
+
+    #mobile-menu.is-active .bar:nth-child(2){
+        opacity: 0;
+    }
+
+    #mobile-menu.is-active .bar:nth-child(1){
+        transform: translateY(8px) rotate(-45deg);
+    }
+
+    #mobile-menu.is-active .bar:nth-child(3){
+        transform: translateY(-8px) rotate(45deg);
+    }
+
+    .navbar__items{
+        width: 100%;
+    }
+
+    .navbar__links{
+        text-align: center;
+        padding: 2rem;
+        width: 100%;
+        display: table;
+    }
+
+    .navbar__btn{
+        padding-bottom: 2rem;
+    }
+}
+
+/*Hero section*/
+
+.hero {
+    background-image: url("61XNK3i-dlL.jpg");
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 90%;
+    padding: 30px;
+}
+
+.hero__heading {
+    font-size: 100px;
+    margin-bottom: 24px;
+    color: #950f0f;
+}
+
+.hero__heading span{
+    background: -webkit-linear-gradient(to right, #93291e, #ed213a);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #93291e, #ed213a); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+}
+
+.hero__description {
+    color: #ffffff;
+    font-size: 60px;
+    background: -webkit-linear-gradient(to right, #93291e, #ed213a);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #93291e, #ed213a); 
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+}
+
+@media screen and (max-width: 768px) {
+    .hero__heading {
+        font-size: 60px;
+    }
+
+    .hero__description {
+        font-size: 40px;
+    }
+}
+
+/*About me section*/
+.main {
+    background: rgb(0, 0, 0);
+    padding: 5rem 0;
+}
+
+.main__container {
+   display: grid;
+    grid-template-columns: 1fr 1fr; /*1fr 1fr means 50:50*/
+     align-items: flex-start;
+    justify-content: center;
+    margin-bottom: 80px;
+    height: 90%;
+    z-index: 1;
+    width: 100%;
+    max-width: 1300px;
+    padding: 0 50px;
+    
+
+}
+
+.main__content h1{
+    font-size: 6rem;
+    background-color: #dd1818;
+    background-size: 100%;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-text-fill-color: transparent;
+    text-transform: uppercase;
+    margin-top: 30px;
+}
+
+.main__content h2 {
+    font-size: 4rem;
+    background-size: 100%;
+    background: -webkit-linear-gradient(to left, #dd1818, #6b0c17);
+    background: linear-gradient(to left,#dd1818, #6b0c6a);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.main__content p{
+    margin-top: 1rem;
+    font-size: 2rem;
+    background: -webkit-linear-gradient(to left, #dd1818, #6b0c17);
+    background: linear-gradient(to left,#dd1818, #6b0c6a);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+    /* font-weight: 700; */
+}
+
+.main__btn {
+    font-size: 1.8rem;
+    background: #dd1818;
+    background: -webkit-linear-gradient(to right, #93291e, #ed213a);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #93291e, #ed213a); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color: #fff;
+    padding: 20px 60px;
+    border: none;
+    border-radius: 4px;
+    margin-top: 2rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.35s;
+    outline: none;
+}
+
+.main__btn a{
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-decoration: none;
+}
+
+.main__btn:after {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: #dd1818;
+    transition: all 0.35s;
+    border-radius: 4px;
+
+}
+
+.main__btn:hover {
+    color:#fff
+}
+
+.main__btn:hover:after {
+    width: 100%;
+}
+
+.main__img--container {
+    text-align: center;
+}
+
+.main__img--card{
+    margin: 10px;
+    height: 500px;
+    width: 500px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color:#fff;
+    background-image: linear-gradient(to right, #93291e, #ed213a);
+    border-radius: 5px;
+}
+
+.card__image {
+    width: 100%;      /* ให้กว้างเท่าตัวการ์ด */
+    height: 100%;    /* กำหนดความสูงรูปตามความเหมาะสม */
+    object-fit: cover; /* ป้องกันไม่ให้รูปเบี้ยวหรือผิดสัดส่วน */
+    border-radius: 5px; /* มนเฉพาะมุมบนให้เข้ากับตัวการ์ด */
+}
+
+/*About Me Mobile Resonsive*/
+
+@media screen and (max-width: 1100px) {
+
+    .main__container{
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        height: auto;
+        width: 100%;
+        padding-bottom: 3rem;
+        }
+
+    .main__img--container{
+        display: flex;
+        justify-content: center;
+    }
+
+    .main__img--card {
+        width: 425px;
+        height: 425px;
+    }
+
+    .main__content{
+        text-align: center;
+         padding-top: 0;
+        margin-top: 20px;
+    }
+
+    .main__content h1{
+        font-size: 2.5rem;
+        margin-top: 2rem;
+    }
+
+    .main__content h2{
+        font-size: 3rem;
+    }
+
+    .main__content p{
+        margin-top: 2rem;
+    }
+    
+}
+
+@media screen and (max-width: 480px) {
+
+    .main__img--card {
+        width: 250px;
+        height: 250px;
+    }
+
+    .main__content{
+        text-align: center;
+        margin-bottom: 4rem;
+        padding: 0 1.2rem;
+    }
+
+    .main__content h1{
+        font-size: 2rem;
+        margin-top: 3rem;
+    }
+
+    .main__content h2{
+        font-size: 2rem;
+    }
+
+    .main__content p{
+        margin-top: 2rem;
+    }
+
+    .main__btn{
+        padding: 12px 36px;
+        margin: 2.5rem 0;
+    }
+}
+
+/*Gallery section*/
+
+.gallery{
+    background: rgb(0, 0, 0) ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 5rem;
+}
+
+.gallery h1{
+    background: -webkit-linear-gradient(to right, #e171ba, #ed2180);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #57065e, #9c1de1); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
+    background-color: #ed2180;
+    background-size: 100%;
+    margin-bottom: 3rem;
+    font-size: 5rem;
+}
+.gallery__wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr;
+}
+
+.gallery__card{
+    margin: 10px;
+    height: 425px;
+    width: 300px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color:#fff;
+    background-image: linear-gradient(to right, #000000, #000000);
+    filter: grayscale(100%);
+    transition: 0.3s ease-in;
+
+}
+
+.gallery__card:hover {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.gallery__card:nth-child(2){
+    background: #000000;
+    background: -webkit-linear-gradient(to right, #000000, #000000);
+    background-image: linear-gradient(to right, #000000, #000000);
+}
+
+.gallery__card:nth-child(3){
+    background: #000000;
+    background: -webkit-linear-gradient(to right, #000000, #000000);
+    background-image: linear-gradient(to right, #000000, #000000);
+}
+
+.gallery__card:nth-child(4){
+    background: #000000;
+    background: -webkit-linear-gradient(to right, #000000, #000000);
+    background-image: linear-gradient(to right, #000000, #000000);
+}
+
+.gallery__card h2{
+    text-align: center;
+    /*margin-bottom: 24px; */
+}
+
+.gallery__card p {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 20px;
+}
+/* รูปใน Card */
+.album-img-wrapper {
+    width: 100%;
+    position: relative;
+    padding-bottom: 100%; /* อัตราส่วน 1:1 (ช่องสี่เหลี่ยมจัตุรัสพอดีรูป) */
+    overflow: hidden; /* ซ่อนส่วนที่ขยายล้นช่อง */
+    border-radius: 4px 4px 0 0;
+}
+
+.album-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ให้รูปเต็มช่องเสมอโดยไม่เบี้ยว */
+    transition: transform 0.3s ease; /* ทำให้การขยายดูนุ่มนวล */
+}
+
+/* Effect ตอนเอาเม้าส์ไปชี้ (Hover) */
+.gallery__card:hover {
+    transform: scale(1.03); /* ทำให้การ์ดทั้งอันดูขยายเล็กน้อย */
+    box-shadow: 0 0 25px rgba(221, 24, 24, 0.8); /* ไฮไลท์สีแดงรอบการ์ด */
+}
+
+.gallery__card:hover .album-img {
+    transform: scale(1.1); /* ทำให้รูปด้านในขยายใหญ่ขึ้น */
+}
+
+/* เพิ่มเติม: แต่งสี Playlist ใน Popup */
+.playlist-container li {
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.playlist-container li:hover {
+    color: #dd1818; /* สีแดงตอนชี้ */
+    transform: translateX(10px); /* ขยับเล็กน้อย */
+    cursor: pointer;
+}
+
+/* Mobile Responsive design in Gallery */
+@media screen and (max-width: 1300px) {
+    .gallery__wrapper{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .gallery__wrapper{
+        grid-template-columns: 1fr;
+    }
+}
+
+/*footer section*/
+
+.footer__container{
+    background: #000;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    color:#fff;
+    text-align: center;
+
+}
+
+.highlight{
+    border-bottom: 3px solid #f90000;
+}
+
+.popup {
+  display: none; /* ต้องมีบรรทัดนี้เพื่อซ่อนไว้ก่อนกด */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  width: 80%;
+  max-width: 900px;
+  height: 80%;
+  background: #111;
+  color: #fff;
+  border-radius: 10px;
+  padding: 30px;
+  overflow-y: auto;
+  position: relative;
+}
+.popup-content {
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+/* ปุ่มปิด */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* layout ข้างใน */
+.popup-body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* รูป */
+.popup-img {
+  width: 40%;
+  border-radius: 10px;
+}
+
+/* ข้อความ */
+.popup-text {
+  width: 60%;
+}
+
+.popup-text h2 {
+  margin-bottom: 10px;
+}
+
+.popup-text p {
+  line-height: 1.6;
+}
+.video-container {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 300px;
+}
+
+/* รูปใน Card */
+.album-img-wrapper {
+    width: 100%;
+    position: relative;
+    padding-bottom: 100%; /* อัตราส่วน 1:1 (ช่องสี่เหลี่ยมจัตุรัสพอดีรูป) */
+    overflow: hidden; /* ซ่อนส่วนที่ขยายล้นช่อง */
+    border-radius: 4px 4px 0 0;
+}
+
+.album-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ให้รูปเต็มช่องเสมอโดยไม่เบี้ยว */
+    transition: transform 0.3s ease; /* ทำให้การขยายดูนุ่มนวล */
+}
+
+/* Effect ตอนเอาเม้าส์ไปชี้ (Hover) */
+.gallery__card:hover {
+    transform: scale(1.03); /* ทำให้การ์ดทั้งอันดูขยายเล็กน้อย */
+    box-shadow: 0 0 25px rgba(221, 24, 24, 0.8); /* ไฮไลท์สีแดงรอบการ์ด */
+}
+
+.gallery__card:hover .album-img {
+    transform: scale(1.1); /* ทำให้รูปด้านในขยายใหญ่ขึ้น */
+}
+
+/* เพิ่มเติม: แต่งสี Playlist ใน Popup */
+.playlist-container li {
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.playlist-container li:hover {
+    color: #dd1818; /* สีแดงตอนชี้ */
+    transform: translateX(10px); /* ขยับเล็กน้อย */
+    cursor: pointer;
+}
+/* จัด Layout ใน Popup อัลบั้ม */
+.album-layout {
+    display: flex;
+    flex-direction: row; /* รูปอยู่ซ้าย เพลงอยู่ขวา */
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.playlist-container {
+    flex: 1;
+    color: #fff;
+    text-align: left;
+}
+
+#song-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#song-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+#song-list li:hover {
+    color: #dd1818;
+    transform: translateX(10px);
+    cursor: pointer;
+}
+
+/* ปุ่มปิด Popup อัลบั้ม */
+.close-album {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ปรับ Mobile Responsive ให้รูปอยู่บน เพลงอยู่ล่างเมื่อจอเล็ก */
+@media screen and (max-width: 768px) {
+    .album-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    .popup-img {
+        width: 80%;
+        } 
+       }
+
+/* ปุ่ม ? (Help Button) */
+.help-btn {
+    background: #dd1818;
+    color: #fff;
+    border: 2px solid #dd1818;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    font-family: 'Permanent Marker', cursive;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.help-btn:hover {
+    transform: scale(1.1);
+    background: #000;
+    color: #dd1818;
+    box-shadow: 0 0 10px rgba(221, 24, 24, 0.8);
+}
+
+/* ตกแต่งปุ่ม Social */
+.social-link {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--main-red, #dd1818);
+    transform: scale(1.1); /* ขยายใหญ่ขึ้นนิดนึงตอนเอาเมาส์ชี้ */
+}

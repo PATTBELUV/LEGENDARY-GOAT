@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGENDARY</title>
+    
+    <link rel="icon" href="Eminem-Logo.png" type="image/png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!--nav-bar-->
+    <nav class ="navbar">
+        <div class="navbar__container">
+            <a href="#" id="navbar__logo">EMINEM</a>
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <ul class = "navbar__menu">
+                <li class="navbar__items">
+                    <a href="#home" class="navbar__links" id="home-page">HOME</a>
+                </li>
+                <li class="navbar__items">
+                    <a href="#about" class="navbar__links" id="about-page">ABOUT</a>
+                </li>
+                <li class="navbar__items">
+                    <a href="#gallery" class="navbar__links" id="gallery-page">DROP</a>
+                </li>
+                <li class="navbar__btn" style="display: flex; gap: 30px; align-items: center;">
+                    <a href="https://www.instagram.com/eminem/" class="button" id="contact-page">CONTACT ME</a>
+                    <button id="howToBtn" class="help-btn">?</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!--Hero Section-->
+    <!--type .hero#home then TAB-->
+    
+    <section class="hero" id="home">
+        <div class="hero__container">
+            <h1 class="hero__heading">WELCOME TO SHADY <span>WORLD</span></h1>
+            <p class="hero__description">I'M THE REAL SLIM</p>
+            <button class="main__btn">
+               <a href="#about">Explore</a>
+</button>
+            
+        </div>
+    </section>
+
+    <!--AboutMe Section-->
+    <section class="main fade-in" id="about">
+        <div class="main__container">
+
+            <div class="main__img--container">
+                <div class="main__img--card">
+                    <img src=HD-wallpaper-eminem-music-rap.jpg alt= "eminem" class="card__image">
+                </div>
+            </div>
+
+
+            <div class="main__content">
+                <h1>Who am I?</h1>
+                <h2>I am a Rap God</h2>
+                <p>The most hated, most debated and still making people furious.</p>
+                <button class="main__btn" id="infoBtn">INFO</button>
+            </div>
+
+
+        </div>
+    </div>
+
+   
+
+<!--Gallery Section-->
+  <section class="gallery fade-in" id="gallery">
+    <h1>DROP</h1>
+    <div class="gallery__wrapper">
+    <div class="gallery__card" onclick="openAlbumPopup('ssep')">
+        <div class="album-img-wrapper">
+            <img src="Eminem_-_The_Slim_Shady_EP_CD_cover.jpg" alt="SSEP" class="album-img">
+        </div>
+        <h2>The Slim Shady EP</h2>
+    </div>
+
+    <div class="gallery__card" onclick="openAlbumPopup('mmlp')">
+        <div class="album-img-wrapper">
+            <img src="The_Marshall_Mathers_LP_second_cover.jpg" alt="MMLP" class="album-img">
+        </div>
+        <h2>The Marshall Mathers </h2>
+    </div>
+
+    <div class="gallery__card" onclick="openAlbumPopup('tes')">
+        <div class="album-img-wrapper">
+            <img src="0x1900-000000-80-0-0.jpg" alt="TES" class="album-img">
+        </div>
+        <h2>The Eminem Show</h2>
+    </div>
+
+    <div class="gallery__card" onclick="openAlbumPopup('recovery')">
+        <div class="album-img-wrapper">
+            <img src="Recovery_Album_Cover.jpg" alt="Recovery" class="album-img">
+        </div>
+        <h2>Recovery</h2>
+    </div>
+</div></div>
+
+<div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <div class="popup-body">
+                <img src="HD-wallpaper-eminem-music-rap.jpg" alt="eminem" class="popup-img">
+                <div class="popup-text">
+                    <h2>Eminem (Marshall Mathers)</h2>
+                    <p>
+                        Eminem, also known as Slim Shady, is one of the most influential rappers 
+                        in the history of hip-hop. Born on October 17, 1972, in the United States, 
+                        he rose to fame with his unique lyrical style and controversial themes.
+                    </p>
+                    <p>
+                        He is known for albums like "The Marshall Mathers LP", "The Eminem Show", 
+                        and "Recovery". Eminem has won multiple Grammy Awards and an Academy Award 
+                        for the song "Lose Yourself".
+                    </p>
+                    <p>
+                        His music often reflects his struggles with poverty, family issues, 
+                        and personal battles, making him one of the most relatable and respected 
+                        artists in the rap industry.
+                    </p>
+
+                    <div class="video-container">
+                        <iframe 
+                            width="100%" 
+                            height="315" 
+                            src="https://www.youtube.com/embed/1jB4ZWduoYI" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen
+                            class="video-iframe">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="album-popup" class="popup">
+        <div class="popup-content">
+            <span class="close-album" onclick="closeAlbumPopup()">&times;</span>
+            <div class="popup-body album-layout">
+                <img id="popup-album-img" src="" alt="Album Cover" class="popup-img">
+                <div class="playlist-container">
+                    <h2 id="popup-album-title">Album Title</h2>
+                    <ul id="song-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="howToPopup" class="popup">
+        <div class="popup-content" style="max-width: 500px; text-align: center; height: auto;">
+            <span class="close-howto" style="position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer;">&times;</span>
+            
+            <div class="flow">
+                <h1 style="color: var(--main-red, #dd1818); margin-bottom: 20px;">How to Use</h1>
+                <p style="font-size: 1.5rem; margin-bottom: 10px;">1. Explore Shady World</p>
+                <p style="font-size: 1.5rem; margin-bottom: 10px;">2. Click Album Drops</p>
+                <p style="font-size: 1.5rem;">3. Watch Videos</p>
+            </div>
+        </div>
+    </div>
+
+  <footer class="footer__container" style="padding: 2rem 0; position: relative; z-index: 9999;">
+        <p style="margin-bottom: 10px;">Follow the Real Slim Shady</p>
+        <div style="font-size: 2.5rem; gap: 30px; display: flex; justify-content: center; align-items: center;">
+            
+            <i class="fab fa-youtube" onclick="event.stopPropagation(); window.open('https://www.youtube.com/@eminem', '_blank')" style="color: #fff; cursor: pointer; transition: 0.3s;" onmouseover="this.style.color='var(--main-red)'" onmouseout="this.style.color='#fff'"></i>
+
+            <i class="fab fa-spotify" onclick="event.stopPropagation(); window.open('https://open.spotify.com/artist/7dGJo4pcD2V6oG8kP0tJRR', '_blank')" style="color: #fff; cursor: pointer; transition: 0.3s;" onmouseover="this.style.color='var(--main-red)'" onmouseout="this.style.color='#fff'"></i>
+
+            <a href="https://music.apple.com/us/artist/eminem/111051" target="_blank" style="color: #fff; text-decoration: none; transition: 0.3s;" onmouseover="this.style.color='var(--main-red)'" onmouseout="this.style.color='#fff'">
+                <i class="fab fa-apple"></i>
+            </a>
+
+        </div>
+        <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">CREATED BY PATT</p>
+    </footer>
+</body>
+</html>
